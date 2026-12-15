@@ -1,0 +1,857 @@
+
+/* ================================
+   1. THEME VARIABLES
+================================ */
+
+:root {
+    --bg: #080f1c;
+    --surface: #101c2d;
+    --surface-hover: #16263a;
+
+    --text: #e6edf7;
+    --muted: #9aaac0;
+
+    --accent: #55d6be;
+    --border: #24354a;
+
+    --shadow: rgba(0, 0, 0, 0.25);
+}
+
+/* MATRIX GREEN */
+
+html[data-theme="matrix"] {
+    --bg: #07120c;
+    --surface: #102319;
+    --surface-hover: #183322;
+
+    --text: #e1f5e7;
+    --muted: #94b7a0;
+
+    --accent: #4ade80;
+    --border: #254c34;
+}
+
+/* DRACULA */
+
+html[data-theme="dracula"] {
+    --bg: #171522;
+    --surface: #252238;
+    --surface-hover: #302b47;
+
+    --text: #f8f8f2;
+    --muted: #b8b5ca;
+
+    --accent: #bd93f9;
+    --border: #403a59;
+}
+
+/* NORD */
+
+html[data-theme="nord"] {
+    --bg: #202b38;
+    --surface: #2e3d4f;
+    --surface-hover: #394c60;
+
+    --text: #eceff4;
+    --muted: #b5c1d1;
+
+    --accent: #88c0d0;
+    --border: #46596e;
+}
+
+/* AMBER TERMINAL */
+
+html[data-theme="amber"] {
+    --bg: #171109;
+    --surface: #292013;
+    --surface-hover: #382b19;
+
+    --text: #f5e8ce;
+    --muted: #c1a77e;
+
+    --accent: #e5ad55;
+    --border: #514027;
+}
+
+
+/* ================================
+   2. GLOBAL SETTINGS
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: "Consolas", "Courier New", monospace;
+    background-color: var(--bg);
+    color: var(--text);
+
+    min-height: 100vh;
+
+    line-height: 1.7;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+
+    overflow-x: hidden;
+}
+
+/* Subtle background grid */
+
+body::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.018) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.018) 1px,
+            transparent 1px
+        );
+
+    background-size: 40px 40px;
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+a {
+    color: inherit;
+}
+
+
+/* ================================
+   3. NAVIGATION
+================================ */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    background: var(--bg);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    max-width: 1150px;
+    margin: auto;
+
+    padding: 18px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 25px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+
+    color: var(--text);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    font-size: 13px;
+
+    color: var(--muted);
+    text-decoration: none;
+
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+/* Theme button */
+
+#theme-toggle {
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    color: var(--text);
+
+    padding: 9px 13px;
+
+    font-family: inherit;
+    font-size: 12px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+#theme-toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* Theme dropdown */
+
+.theme-menu {
+    position: absolute;
+
+    top: 70px;
+    right: max(calc((100vw - 1090px) / 2), 30px);
+
+    width: 190px;
+
+    display: none;
+    flex-direction: column;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    padding: 7px;
+
+    box-shadow: 0 12px 30px var(--shadow);
+}
+
+.theme-menu.show {
+    display: flex;
+}
+
+.theme-menu button {
+    background: transparent;
+    border: none;
+
+    color: var(--muted);
+
+    text-align: left;
+
+    padding: 11px;
+    border-radius: 5px;
+
+    font-family: inherit;
+    font-size: 12px;
+
+    cursor: pointer;
+}
+
+.theme-menu button:hover {
+    background: var(--surface-hover);
+    color: var(--accent);
+}
+
+
+/* ================================
+   4. HERO SECTION
+================================ */
+
+.hero {
+    max-width: 1100px;
+    min-height: 620px;
+
+    margin: auto;
+    padding: 120px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: relative;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.terminal-label {
+    font-size: 14px;
+    color: var(--muted);
+
+    margin-bottom: 35px;
+}
+
+.prompt {
+    color: var(--accent);
+}
+
+.greeting {
+    color: var(--accent);
+
+    font-size: 13px;
+    letter-spacing: 3px;
+
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 7vw, 75px);
+    line-height: 1.15;
+
+    letter-spacing: -3px;
+
+    margin-bottom: 20px;
+}
+
+.accent {
+    color: var(--accent);
+}
+
+.hero h2 {
+    font-size: 21px;
+    font-weight: normal;
+
+    color: var(--muted);
+
+    margin-bottom: 25px;
+}
+
+.hero-description {
+    max-width: 600px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+    line-height: 2;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-top: 35px;
+}
+
+.btn {
+    display: inline-block;
+
+    padding: 12px 20px;
+
+    border-radius: 6px;
+
+    font-size: 13px;
+    text-decoration: none;
+
+    transition: 0.2s;
+}
+
+.primary {
+    background: var(--accent);
+    color: #08111b;
+}
+
+.primary:hover {
+    transform: translateY(-3px);
+    opacity: 0.9;
+}
+
+.secondary {
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.terminal-status {
+    margin-top: 45px;
+
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.cursor {
+    color: var(--accent);
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Decorative code symbol */
+
+.hero-decoration {
+    font-size: clamp(90px, 14vw, 170px);
+    font-weight: bold;
+
+    color: var(--accent);
+    opacity: 0.08;
+
+    display: flex;
+    gap: 5px;
+
+    user-select: none;
+}
+
+
+/* ================================
+   5. GENERAL SECTIONS
+================================ */
+
+.section {
+    max-width: 1100px;
+
+    margin: auto;
+    padding: 90px 30px;
+
+    border-top: 1px solid var(--border);
+}
+
+.section-label {
+    color: var(--accent);
+
+    font-size: 12px;
+    letter-spacing: 2px;
+
+    margin-bottom: 15px;
+}
+
+.section > h2 {
+    font-size: 35px;
+    margin-bottom: 35px;
+}
+
+.section-content {
+    max-width: 800px;
+}
+
+.section-content p {
+    color: var(--muted);
+
+    font-size: 14px;
+    line-height: 2;
+
+    margin-bottom: 20px;
+}
+
+
+/* ================================
+   6. SKILLS
+================================ */
+
+.skills-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+.skill-card {
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    padding: 25px;
+
+    transition: 0.25s;
+}
+
+.skill-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+}
+
+.skill-card h3 {
+    color: var(--text);
+
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.skill-list span {
+    color: var(--accent);
+
+    background: var(--bg);
+
+    border: 1px solid var(--border);
+    border-radius: 5px;
+
+    padding: 7px 11px;
+
+    font-size: 12px;
+}
+
+
+/* ================================
+   7. PROJECTS
+================================ */
+
+.projects-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 22px;
+}
+
+.project-card {
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    padding: 27px;
+
+    display: flex;
+    flex-direction: column;
+
+    transition: 0.25s;
+}
+
+.project-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-5px);
+}
+
+.project-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 25px;
+
+    color: var(--accent);
+    font-size: 11px;
+}
+
+.project-icon {
+    font-size: 24px;
+}
+
+.project-card h3 {
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.project-card p {
+    color: var(--muted);
+
+    font-size: 13px;
+    line-height: 1.9;
+
+    margin-bottom: 20px;
+}
+
+.project-tech {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: auto;
+    padding-top: 15px;
+}
+
+.project-tech span {
+    color: var(--accent);
+
+    border: 1px solid var(--border);
+    border-radius: 5px;
+
+    padding: 6px 9px;
+
+    font-size: 10px;
+}
+
+.project-link {
+    display: inline-block;
+
+    color: var(--text);
+    text-decoration: none;
+
+    font-size: 13px;
+
+    margin-top: 25px;
+}
+
+.project-link:hover {
+    color: var(--accent);
+}
+
+
+/* ================================
+   8. EXPERIENCE
+================================ */
+
+.experience-card {
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    padding: 30px;
+
+    max-width: 850px;
+}
+
+.experience-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.experience-card h3 {
+    font-size: 20px;
+    margin: 20px 0 15px;
+}
+
+.experience-card p,
+.experience-card li {
+    color: var(--muted);
+
+    font-size: 13px;
+    line-height: 2;
+}
+
+.experience-card ul {
+    padding-left: 22px;
+    margin: 15px 0;
+}
+
+
+/* ================================
+   9. FOOTER
+================================ */
+
+.footer {
+    border-top: 1px solid var(--border);
+
+    max-width: 1100px;
+    width: 100%;
+
+    margin: auto;
+    padding: 25px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+    gap: 15px;
+
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.footer a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+
+/* ================================
+   10. RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 850px) {
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+
+        justify-content: center;
+        flex-wrap: wrap;
+
+        gap: 15px;
+    }
+
+    .hero-decoration {
+        display: none;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 15px 5%;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .nav-links {
+        justify-content: flex-start;
+        gap: 12px 18px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .theme-menu {
+        right: 5%;
+        top: 65px;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 90px 6%;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .hero h2 {
+        font-size: 17px;
+    }
+
+    .section {
+        padding: 65px 6%;
+    }
+
+    .section > h2 {
+        font-size: 29px;
+    }
+
+    .skills-grid,
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card,
+    .experience-card {
+        padding: 22px;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* Accessibility */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+/* =================================
+   REALISTIC WATER RIPPLE
+================================= */
+
+.ripple-container {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.ripple-ring {
+    position: absolute;
+
+    width: 35px;
+    height: 35px;
+
+    border: 1.5px solid rgba(140, 220, 255, 0.7);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 5px rgba(100, 200, 255, 0.3),
+        inset 0 0 5px rgba(100, 200, 255, 0.2);
+
+    transform: translate(-50%, -50%) scale(0);
+
+    animation: ripple-expand 1.2s ease-out forwards;
+}
+
+.ripple-ring:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.ripple-ring:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes ripple-expand {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    70% {
+        opacity: 0.35;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(35);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ripple-ring {
+        animation: none;
+    }
+}
