@@ -855,3 +855,90 @@ button:focus-visible {
         animation: none;
     }
 }
+
+/* =====================================
+   INTERACTIVE TERMINAL
+===================================== */
+
+.terminal-window {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    font-family: "Courier New", monospace;
+    margin-top: 30px;
+}
+
+.terminal-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 18px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.terminal-header p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin: 0;
+}
+
+.terminal-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.terminal-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.terminal-body {
+    min-height: 180px;
+    padding: 20px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.terminal-body p {
+    margin: 4px 0;
+}
+
+.terminal-highlight {
+    color: var(--accent);
+}
+
+.terminal-input-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 20px 20px;
+    font-family: "Courier New", monospace;
+}
+
+.terminal-input-line label {
+    color: var(--accent);
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.terminal-input-line input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+}
+
+.terminal-input-line input::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.6;
+}

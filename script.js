@@ -46,6 +46,10 @@ document.addEventListener("click", (event) => {
 // WATER RIPPLE THEME TRANSITION
 // =====================================
 
+// =====================================
+// THEME-COLOURED WATER RIPPLE
+// =====================================
+
 function changeThemeWithRipple(selectedTheme) {
 
     const currentTheme = document.documentElement.dataset.theme;
@@ -54,17 +58,25 @@ function changeThemeWithRipple(selectedTheme) {
         return;
     }
 
-    // Find the Themes button position
     const buttonPosition = themeToggle.getBoundingClientRect();
 
     const x = buttonPosition.left + buttonPosition.width / 2;
     const y = buttonPosition.top + buttonPosition.height / 2;
 
-    // Create ripple container
+    // Get the accent colour of the selected theme
+    const themeColors = {
+        midnight: "#55d6be",
+        matrix: "#4ade80",
+        dracula: "#bd93f9",
+        nord: "#88c0d0",
+        amber: "#e5ad55"
+    };
+
+    const rippleColor = themeColors[selectedTheme];
+
     const container = document.createElement("div");
     container.className = "ripple-container";
 
-    // Create three expanding rings
     for (let i = 0; i < 3; i++) {
 
         const ring = document.createElement("div");
@@ -74,12 +86,18 @@ function changeThemeWithRipple(selectedTheme) {
         ring.style.left = `${x}px`;
         ring.style.top = `${y}px`;
 
+        ring.style.borderColor = rippleColor;
+        ring.style.boxShadow = `
+            0 0 8px ${rippleColor}80,
+            inset 0 0 6px ${rippleColor}50
+        `;
+
         container.appendChild(ring);
     }
 
     document.body.appendChild(container);
 
-    // Change theme as the ripple expands
+    // Change theme during the ripple
     setTimeout(() => {
 
         document.documentElement.dataset.theme = selectedTheme;
@@ -88,11 +106,11 @@ function changeThemeWithRipple(selectedTheme) {
 
     }, 450);
 
-    // Remove ripple after animation
     setTimeout(() => {
         container.remove();
     }, 1700);
 }
+
 // =====================================
 // 4. THEME BUTTON EVENTS
 // =====================================
@@ -110,3 +128,171 @@ themeButtons.forEach((button) => {
     });
 
 });
+
+// =====================================
+// 5. TERMINAL TYPING ANIMATION
+// =====================================
+
+const typingText = document.getElementById("typing-text");
+
+const messages = [
+    "whoami",
+    "Aspiring Full-Stack Developer",
+    "Building projects and learning every day",
+    "Exploring code, one line at a time"
+];
+
+let messageIndex = 0;
+let characterIndex = 0;
+let isDeleting = false;
+
+function typeEffect() {
+
+    const currentMessage = messages[messageIndex];
+
+    if (isDeleting) {
+        characterIndex--;
+    } else {
+        characterIndex++;
+    }
+
+    typingText.textContent =
+        currentMessage.substring(0, characterIndex);
+
+    let typingSpeed = isDeleting ? 45 : 90;
+
+    if (!isDeleting && characterIndex === currentMessage.length) {
+        typingSpeed = 1600;
+        isDeleting = true;
+    } else if (isDeleting && characterIndex === 0) {
+        isDeleting = false;
+        messageIndex = (messageIndex + 1) % messages.length;
+        typingSpeed = 400;
+    }
+
+    setTimeout(typeEffect, typingSpeed);
+}
+
+typeEffect();
+
+// =====================================
+// 6. INTERACTIVE TERMINAL COMMANDS
+// =====================================
+
+const terminalForm = document.getElementById("terminal-form");
+const terminalInput = document.getElementById("terminal-input");
+const terminalOutput = document.getElementById("terminal-output");
+let commandHistory = [];
+let historyIndex = -1;
+
+const commands = {
+
+    help: `
+        <p>Available commands:</p>
+        <p><span class="terminal-highlight">about</span> - About me</p>
+        <p><span class="terminal-highlight">skills</span> - My technical skills</p>
+        <p><span class="terminal-highlight">projects</span> - View my projects</p>
+        <p><span class="terminal-highlight">experience</span> - My experience</p>
+        <p><span class="terminal-highlight">clear</span> - Clear terminal</p>
+    `,
+
+    about: `
+        <p>I'm a CSE student at KIIT University.</p>
+        <p>I'm interested in full-stack development and software engineering.</p>
+    `,
+
+    skills: `
+        <p>Programming: C, Java, JavaScript</p>
+        <p>Web: HTML, CSS, JavaScript</p>
+        <p>Tools: Git, GitHub, VS Code</p>
+    `,
+
+    projects: `
+        <p>01. Automated Ticket Generation System</p>
+        <p>02. Pokémon Hunt Platform</p>
+        <p>Explore the Projects section for more details.</p>
+    `,
+
+    experience: `
+        <p>Event Management & Volunteers Lead</p>
+        <p>KIZUNA - KIIT University</p>
+    `
+
+};
+
+terminalForm.addEventListener("submit", (event) => {
+
+    event.preventDefault();
+
+    const input = terminalInput.value.trim().toLowerCase();
+    if (input) {
+    commandHistory.push(input);
+    historyIndex = -1;
+}
+    if (!input) return;
+
+    const commandLine = document.createElement("p");
+    commandLine.textContent = `sabya@portfolio:~$ ${input}`;
+
+    terminalOutput.appendChild(commandLine);
+
+    if (input === "clear") {
+
+        terminalOutput.innerHTML = "";
+
+    } else if (commands[input]) {
+
+        terminalOutput.insertAdjacentHTML("beforeend", commands[input]);
+
+    } else {
+
+        const error = document.createElement("p");
+        error.textContent = `Command not found: ${input}. Type 'help' for available commands.`;
+        terminalOutput.appendChild(error);
+
+    }
+
+    terminalInput.value = "";
+
+    terminalOutput.scrollTop = terminalOutput.scrollHeight;
+
+});
+
+// =====================================
+// 7. TERMINAL COMMAND HISTORY
+// =====================================
+
+terminalInput.addEventListener("keydown", (event) => {
+
+    if (event.key === "ArrowUp") {
+
+        event.preventDefault();
+
+        if (commandHistory.length === 0) return;
+
+        if (historyIndex === -1) {
+            historyIndex = commandHistory.length - 1;
+        } else if (historyIndex > 0) {
+            historyIndex--;
+        }
+
+        terminalInput.value = commandHistory[historyIndex];
+    }
+
+    else if (event.key === "ArrowDown") {
+
+        event.preventDefault();
+
+        if (historyIndex === -1) return;
+
+        if (historyIndex < commandHistory.length - 1) {
+            historyIndex++;
+            terminalInput.value = commandHistory[historyIndex];
+        } else {
+            historyIndex = -1;
+            terminalInput.value = "";
+        }
+    }
+
+});
+

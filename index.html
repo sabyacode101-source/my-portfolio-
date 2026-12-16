@@ -56,10 +56,11 @@
 
             <div class="hero-content">
 
-                <p class="terminal-label">
-                    <span class="prompt">sabya@portfolio:~$</span>
-                    whoami
-                </p>
+                <div class="hero-terminal">
+    <span class="terminal-prompt">sabya@portfolio:~$</span>
+    <span id="typing-text"></span>
+    <span class="typing-cursor">▋</span>
+</div>
 
                 <p class="greeting">HELLO, WORLD. I'M</p>
 
@@ -101,6 +102,48 @@
             </div>
 
         </section>
+
+<!-- INTERACTIVE TERMINAL -->
+<section class="section terminal-section" id="terminal">
+
+    <p class="section-label">01 / INTERACTIVE TERMINAL</p>
+
+    <h2>Explore My Terminal<span class="accent">.</span></h2>
+
+    <div class="terminal-window">
+
+        <div class="terminal-header">
+            <div class="terminal-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <p>sabya@portfolio: ~</p>
+        </div>
+
+        <div class="terminal-body" id="terminal-output">
+            <p>Welcome to my portfolio terminal!</p>
+            <p>Type <span class="terminal-highlight">help</span> to see available commands.</p>
+        </div>
+
+        <form class="terminal-input-line" id="terminal-form">
+
+            <label for="terminal-input">sabya@portfolio:~$</label>
+
+            <input
+                type="text"
+                id="terminal-input"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Type a command..."
+            >
+
+        </form>
+
+    </div>
+
+</section>
 
 
         <!-- ABOUT -->
