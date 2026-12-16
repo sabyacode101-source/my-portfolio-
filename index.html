@@ -1,19 +1,51 @@
-
 <!DOCTYPE html>
 <html lang="en" data-theme="midnight">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <meta name="description" content="Sabya Sachi Mahapatra - CSE student and aspiring full-stack developer.">
-
     <title>Sabya Sachi | Developer Portfolio</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+
+    <!-- UNDERWATER EFFECT -->
+    <div class="water-scene" aria-hidden="true">
+       <div class="water-fill" id="water-fill">
+        <div class="water-light"></div>
+        <div class="water-light"></div>
+        <div class="bubble-layer" id="bubble-layer"></div>
+            <div class="bubble-layer" id="bubble-layer"></div>
+            <!-- SINGLE WATER SURFACE -->
+            <div class="water-surface">
+                <svg
+                    viewBox="0 0 1440 120"
+                    preserveAspectRatio="none"
+                    xmlns="http://www.w3.org/2000/svg">
+
+                    <path
+                        class="wave-single"
+                        d="
+                            M0 60
+                            C180 20, 360 100, 540 60
+                            S900 20, 1080 60
+                            S1260 100, 1440 60
+                            L1440 120
+                            L0 120
+                            Z
+                        "
+                    />
+
+                </svg>
+            </div>
+            <!-- END SINGLE WATER SURFACE -->
+
+        </div> <!-- closes water-fill -->
+    </div> <!-- closes water-scene -->
+    <!-- END UNDERWATER EFFECT -->
+
 
     <!-- NAVIGATION -->
     <header>
@@ -23,20 +55,19 @@
                 sabya<span>.dev</span>
             </a>
 
-            
-<button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
-    ☰
-</button>
+            <button class="menu-toggle" id="menu-toggle"
+                aria-label="Toggle navigation" aria-expanded="false">
+                ☰
+            </button>
 
-<div class="nav-links" id="nav-links">
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#experience">Experience</a>
-    <a href="#terminal">Terminal</a>
-</div>
-
+            <div class="nav-links" id="nav-links">
+                <a href="#home">Home</a>
+                <a href="#terminal">Terminal</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#experience">Experience</a>
+            </div>
 
             <button id="theme-toggle" aria-label="Choose background theme">
                 Themes <span>⌄</span>
@@ -44,7 +75,6 @@
 
         </nav>
 
-        <!-- THEME SELECTOR -->
         <div class="theme-menu" id="theme-menu">
             <button data-theme-choice="midnight">Midnight Blue</button>
             <button data-theme-choice="matrix">Matrix Green</button>
@@ -52,22 +82,21 @@
             <button data-theme-choice="nord">Nord</button>
             <button data-theme-choice="amber">Amber Terminal</button>
         </div>
-
     </header>
 
 
     <main>
 
-        <!-- HOME / HERO -->
+        <!-- HOME -->
         <section class="hero" id="home">
 
             <div class="hero-content">
 
                 <div class="hero-terminal">
-    <span class="terminal-prompt">sabya@portfolio:~$</span>
-    <span id="typing-text"></span>
-    <span class="typing-cursor">▋</span>
-</div>
+                    <span class="terminal-prompt">sabya@portfolio:~$</span>
+                    <span id="typing-text"></span>
+                    <span class="typing-cursor">▋</span>
+                </div>
 
                 <p class="greeting">HELLO, WORLD. I'M</p>
 
@@ -110,54 +139,54 @@
 
         </section>
 
-<!-- INTERACTIVE TERMINAL -->
-<section class="section terminal-section" id="terminal">
 
-    <p class="section-label">01 / INTERACTIVE TERMINAL</p>
+        <!-- INTERACTIVE TERMINAL -->
+        <section class="section terminal-section" id="terminal">
 
-    <h2>Explore My Terminal<span class="accent">.</span></h2>
+            <p class="section-label">01 / INTERACTIVE TERMINAL</p>
+            <h2>Explore My Terminal<span class="accent">.</span></h2>
 
-    <div class="terminal-window">
+            <div class="terminal-window">
 
-        <div class="terminal-header">
-            <div class="terminal-dots">
-                <span></span>
-                <span></span>
-                <span></span>
+                <div class="terminal-header">
+                    <div class="terminal-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <p>sabya@portfolio: ~</p>
+                </div>
+
+                <div class="terminal-body" id="terminal-output">
+                    <p>Welcome to my portfolio terminal!</p>
+                    <p>Type <span class="terminal-highlight">help</span> to see available commands.</p>
+                </div>
+
+                <form class="terminal-input-line" id="terminal-form">
+
+                    <label for="terminal-input">
+                        sabya@portfolio:~$
+                    </label>
+
+                    <input
+                        type="text"
+                        id="terminal-input"
+                        autocomplete="off"
+                        spellcheck="false"
+                        placeholder="Type a command..."
+                    >
+
+                </form>
+
             </div>
-
-            <p>sabya@portfolio: ~</p>
-        </div>
-
-        <div class="terminal-body" id="terminal-output">
-            <p>Welcome to my portfolio terminal!</p>
-            <p>Type <span class="terminal-highlight">help</span> to see available commands.</p>
-        </div>
-
-        <form class="terminal-input-line" id="terminal-form">
-
-            <label for="terminal-input">sabya@portfolio:~$</label>
-
-            <input
-                type="text"
-                id="terminal-input"
-                autocomplete="off"
-                spellcheck="false"
-                placeholder="Type a command..."
-            >
-
-        </form>
-
-    </div>
-
-</section>
+        </section>
 
 
         <!-- ABOUT -->
         <section class="section" id="about">
 
-            <p class="section-label">01 / ABOUT</p>
-
+            <p class="section-label">02 / ABOUT</p>
             <h2>About Me<span class="accent">.</span></h2>
 
             <div class="section-content">
@@ -181,15 +210,13 @@
                 </p>
 
             </div>
-
         </section>
 
 
         <!-- SKILLS -->
         <section class="section" id="skills">
 
-            <p class="section-label">02 / TECH STACK</p>
-
+            <p class="section-label">03 / TECH STACK</p>
             <h2>Skills<span class="accent">.</span></h2>
 
             <div class="skills-grid">
@@ -222,20 +249,17 @@
                 </div>
 
             </div>
-
         </section>
 
 
         <!-- PROJECTS -->
         <section class="section" id="projects">
 
-            <p class="section-label">03 / SELECTED WORK</p>
-
+            <p class="section-label">04 / SELECTED WORK</p>
             <h2>Projects<span class="accent">.</span></h2>
 
             <div class="projects-grid">
 
-                <!-- Ticket System -->
                 <article class="project-card">
 
                     <div class="project-top">
@@ -264,15 +288,13 @@
                         href="https://script.google.com/macros/s/AKfycbxGDCyV5SpBC5kp8ZZh9ckCAvdbPmRFL7xu01pxW5wzy1loDYUEXTz6gifM0Jo6wVCS/exec"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="project-link"
-                    >
+                        class="project-link">
                         Live Demo ↗
                     </a>
 
                 </article>
 
 
-                <!-- Pokemon Hunt -->
                 <article class="project-card">
 
                     <div class="project-top">
@@ -303,15 +325,13 @@
                 </article>
 
             </div>
-
         </section>
 
 
         <!-- EXPERIENCE -->
         <section class="section" id="experience">
 
-            <p class="section-label">04 / EXPERIENCE</p>
-
+            <p class="section-label">05 / EXPERIENCE</p>
             <h2>My Journey<span class="accent">.</span></h2>
 
             <article class="experience-card">
@@ -321,7 +341,7 @@
                     <span class="project-icon">🚀</span>
                 </div>
 
-                <h3>Event Management & Volunteers Lead</h3>
+                <h3>Event Management &amp; Volunteers Lead</h3>
 
                 <p>
                     Contribute to event organization, volunteer
@@ -342,7 +362,6 @@
                 </div>
 
             </article>
-
         </section>
 
     </main>
@@ -352,15 +371,10 @@
     <footer class="footer">
 
         <p>© 2026 Sabya Sachi Mahapatra</p>
-
-        <p>
-            Designed & built with HTML, CSS and JavaScript.
-        </p>
-
+        <p>Designed &amp; built with HTML, CSS and JavaScript.</p>
         <a href="#home">Back to top ↑</a>
 
     </footer>
-
 
     <script src="script.js"></script>
 

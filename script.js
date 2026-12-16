@@ -32,13 +32,12 @@ themeToggle.addEventListener("click", (event) => {
     themeMenu.classList.toggle("show");
 });
 
-document.addEventListener("click", (event) => {
-    if (
-        !themeMenu.contains(event.target) &&
-        !themeToggle.contains(event.target)
-    ) {
-        themeMenu.classList.remove("show");
-    }
+themeMenu.addEventListener("click", (event) => {
+    event.stopPropagation();
+});
+
+document.addEventListener("click", () => {
+    themeMenu.classList.remove("show");
 });
 
 
@@ -76,7 +75,6 @@ function changeThemeWithRipple(selectedTheme) {
 
     const container = document.createElement("div");
     container.className = "ripple-container";
-
     for (let i = 0; i < 3; i++) {
 
         const ring = document.createElement("div");
@@ -116,18 +114,25 @@ function changeThemeWithRipple(selectedTheme) {
 // =====================================
 
 themeButtons.forEach((button) => {
-
-    button.addEventListener("click", () => {
+    button.addEventListener("click", (event) => {
+        event.stopPropagation();
 
         const selectedTheme = button.dataset.themeChoice;
 
+        if (!Object.keys(themes).includes(selectedTheme)) {
+            console.error("Invalid theme:", selectedTheme);
+            return;
+        }
+
         themeMenu.classList.remove("show");
 
+        // Run the ripple transition and change the theme
         changeThemeWithRipple(selectedTheme);
 
+        console.log("Theme selected:", selectedTheme);
     });
-
 });
+
 
 // =====================================
 // 5. TERMINAL TYPING ANIMATION
@@ -366,3 +371,59 @@ navLinks.querySelectorAll("a").forEach(link => {
         menuToggle.textContent = "☰";
     });
 });
+
+/* =================================
+   SCROLL-CONTROLLED WATER LEVEL
+================================= */
+
+const waterFill = document.getElementById("water-fill");
+
+function updateWaterLevel() {
+    const scrollableHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+    if (scrollableHeight <= 0) {
+        waterFill.style.height = "0%";
+        return;
+    }
+
+    const scrollProgress =
+        window.scrollY / scrollableHeight;
+
+    const waterLevel = Math.min(
+        Math.max(scrollProgress * 100, 0),
+        100
+    );
+
+    waterFill.style.height = `${waterLevel}%`;
+}
+
+window.addEventListener("scroll", updateWaterLevel, {
+    passive: true
+});
+
+window.addEventListener("resize", updateWaterLevel);
+
+updateWaterLevel();
+const bubbleLayer = document.getElementById("bubble-layer");
+
+function createBubble() {
+    if (!bubbleLayer || bubbleLayer.clientHeight < 40) return;
+
+    const bubble = document.createElement("span");
+    bubble.className = "bubble";
+
+    const size = Math.random() * 12 + 5;
+    const duration = Math.random() * 5 + 5;
+
+    bubble.style.width = `${size}px`;
+    bubble.style.height = `${size}px`;
+    bubble.style.left = `${Math.random() * 95}%`;
+    bubble.style.setProperty("--duration", `${duration}s`);
+
+    bubbleLayer.appendChild(bubble);
+
+    bubble.addEventListener("animationend", () => bubble.remove());
+}
+
+setInterval(createBubble, 450);

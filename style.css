@@ -1,82 +1,98 @@
 
-/* ================================
+/* =========================================
    1. THEME VARIABLES
-================================ */
+========================================= */
 
+
+/* MIDNIGHT BLUE */
 :root {
     --bg: #080f1c;
     --surface: #101c2d;
     --surface-hover: #16263a;
-
     --text: #e6edf7;
     --muted: #9aaac0;
-
     --accent: #55d6be;
     --border: #24354a;
-
     --shadow: rgba(0, 0, 0, 0.25);
+
+    --water-top: rgba(85, 214, 190, 0.13);
+    --water-mid: rgba(35, 145, 175, 0.19);
+    --water-bottom: rgba(5, 45, 100, 0.30);
 }
 
-/* MATRIX GREEN */
-
+/* MATRIX */
 html[data-theme="matrix"] {
     --bg: #07120c;
     --surface: #102319;
     --surface-hover: #183322;
-
     --text: #e1f5e7;
     --muted: #94b7a0;
-
     --accent: #4ade80;
     --border: #254c34;
+
+    --water-top: rgba(74, 222, 128, 0.13);
+    --water-mid: rgba(30, 150, 85, 0.19);
+    --water-bottom: rgba(5, 65, 35, 0.30);
 }
 
 /* DRACULA */
-
 html[data-theme="dracula"] {
     --bg: #171522;
     --surface: #252238;
     --surface-hover: #302b47;
-
     --text: #f8f8f2;
     --muted: #b8b5ca;
-
     --accent: #bd93f9;
     --border: #403a59;
+
+    --water-top: rgba(189, 147, 249, 0.15);
+    --water-mid: rgba(130, 85, 190, 0.20);
+    --water-bottom: rgba(55, 30, 100, 0.32);
 }
 
 /* NORD */
-
 html[data-theme="nord"] {
     --bg: #202b38;
     --surface: #2e3d4f;
     --surface-hover: #394c60;
-
     --text: #eceff4;
     --muted: #b5c1d1;
-
     --accent: #88c0d0;
     --border: #46596e;
+
+    --water-top: rgba(136, 192, 208, 0.15);
+    --water-mid: rgba(75, 145, 175, 0.20);
+    --water-bottom: rgba(25, 65, 105, 0.32);
 }
 
-/* AMBER TERMINAL */
+/* AMBER */
+html[data-theme="amber"] {
+    --bg: #171109;
+    --surface: #292013;
+    --surface-hover: #382b19;
+    --text: #f5e8ce;
+    --muted: #c1a77e;
+    --accent: #e5ad55;
+    --border: #514027;
+
+    --water-top: rgba(229, 173, 85, 0.14);
+    --water-mid: rgba(180, 115, 45, 0.20);
+    --water-bottom: rgba(85, 45, 10, 0.32);
+}
 
 html[data-theme="amber"] {
     --bg: #171109;
     --surface: #292013;
     --surface-hover: #382b19;
-
     --text: #f5e8ce;
     --muted: #c1a77e;
-
     --accent: #e5ad55;
     --border: #514027;
 }
 
-
-/* ================================
+/* =========================================
    2. GLOBAL SETTINGS
-================================ */
+========================================= */
 
 * {
     margin: 0;
@@ -93,79 +109,64 @@ body {
     font-family: "Consolas", "Courier New", monospace;
     background-color: var(--bg);
     color: var(--text);
-
     min-height: 100vh;
-
     line-height: 1.7;
+    overflow-x: hidden;
+    overflow-y: auto;
 
     transition:
         background-color 0.3s ease,
         color 0.3s ease;
-
-    overflow-x: hidden;
 }
-
-/* Subtle background grid */
 
 body::before {
     content: "";
-
     position: fixed;
     inset: 0;
 
     background-image:
-        linear-gradient(
-            rgba(255, 255, 255, 0.018) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            90deg,
-            rgba(255, 255, 255, 0.018) 1px,
-            transparent 1px
-        );
+        linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
 
     background-size: 40px 40px;
-
     pointer-events: none;
-    z-index: -1;
+    z-index: 0;
 }
 
 a {
     color: inherit;
 }
 
-
-/* ================================
+/* =========================================
    3. NAVIGATION
-================================ */
+========================================= */
 
 header {
     position: sticky;
     top: 0;
-    z-index: 100;
+    z-index: 1000;
 
     background: var(--bg);
-
     border-bottom: 1px solid var(--border);
 }
 
 .navbar {
     max-width: 1150px;
     margin: auto;
-
     padding: 18px 30px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     gap: 25px;
+
+    position: relative;
+    z-index: 1;
 }
 
 .logo {
     font-size: 23px;
     font-weight: bold;
-
     color: var(--text);
     text-decoration: none;
 }
@@ -182,10 +183,8 @@ header {
 
 .nav-links a {
     font-size: 13px;
-
     color: var(--muted);
     text-decoration: none;
-
     transition: color 0.2s;
 }
 
@@ -193,24 +192,18 @@ header {
     color: var(--accent);
 }
 
-/* Theme button */
-
 #theme-toggle {
     background: var(--surface);
-
     border: 1px solid var(--border);
     border-radius: 6px;
-
     color: var(--text);
-
     padding: 9px 13px;
-
     font-family: inherit;
     font-size: 12px;
-
     cursor: pointer;
-
     transition: 0.2s;
+    position: relative;
+    z-index: 1002;
 }
 
 #theme-toggle:hover {
@@ -222,20 +215,18 @@ header {
 
 .theme-menu {
     position: absolute;
+    z-index: 1005;
 
-    top: 70px;
-    right: max(calc((100vw - 1090px) / 2), 30px);
+    top: calc(100% + 8px);
+    right: 30px;
 
     width: 190px;
-
     display: none;
     flex-direction: column;
 
     background: var(--surface);
-
     border: 1px solid var(--border);
     border-radius: 8px;
-
     padding: 7px;
 
     box-shadow: 0 12px 30px var(--shadow);
@@ -246,19 +237,20 @@ header {
 }
 
 .theme-menu button {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
     background: transparent;
     border: none;
-
     color: var(--muted);
 
     text-align: left;
-
     padding: 11px;
     border-radius: 5px;
 
     font-family: inherit;
     font-size: 12px;
-
     cursor: pointer;
 }
 
@@ -267,15 +259,26 @@ header {
     color: var(--accent);
 }
 
+/* Mobile navigation button */
 
-/* ================================
+.menu-toggle {
+    display: none;
+    background: var(--surface);
+    color: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* =========================================
    4. HERO SECTION
-================================ */
+========================================= */
 
 .hero {
     max-width: 1100px;
     min-height: 620px;
-
     margin: auto;
     padding: 120px 30px;
 
@@ -293,50 +296,39 @@ header {
 .terminal-label {
     font-size: 14px;
     color: var(--muted);
-
     margin-bottom: 35px;
 }
 
-.prompt {
+.prompt,
+.accent,
+.greeting,
+.cursor {
     color: var(--accent);
 }
 
 .greeting {
-    color: var(--accent);
-
     font-size: 13px;
     letter-spacing: 3px;
-
     margin-bottom: 15px;
 }
 
 .hero h1 {
     font-size: clamp(40px, 7vw, 75px);
     line-height: 1.15;
-
     letter-spacing: -3px;
-
     margin-bottom: 20px;
-}
-
-.accent {
-    color: var(--accent);
 }
 
 .hero h2 {
     font-size: 21px;
     font-weight: normal;
-
     color: var(--muted);
-
     margin-bottom: 25px;
 }
 
 .hero-description {
     max-width: 600px;
-
     color: var(--muted);
-
     font-size: 14px;
     line-height: 2;
 }
@@ -344,22 +336,16 @@ header {
 .hero-buttons {
     display: flex;
     flex-wrap: wrap;
-
     gap: 15px;
-
     margin-top: 35px;
 }
 
 .btn {
     display: inline-block;
-
     padding: 12px 20px;
-
     border-radius: 6px;
-
     font-size: 13px;
     text-decoration: none;
-
     transition: 0.2s;
 }
 
@@ -385,13 +371,11 @@ header {
 
 .terminal-status {
     margin-top: 45px;
-
     font-size: 13px;
     color: var(--muted);
 }
 
 .cursor {
-    color: var(--accent);
     animation: blink 1s infinite;
 }
 
@@ -401,41 +385,34 @@ header {
     }
 }
 
-/* Decorative code symbol */
-
 .hero-decoration {
     font-size: clamp(90px, 14vw, 170px);
     font-weight: bold;
-
     color: var(--accent);
     opacity: 0.08;
-
     display: flex;
     gap: 5px;
-
     user-select: none;
 }
 
-
-/* ================================
+/* =========================================
    5. GENERAL SECTIONS
-================================ */
+========================================= */
 
 .section {
     max-width: 1100px;
-
     margin: auto;
     padding: 90px 30px;
-
     border-top: 1px solid var(--border);
+    background: transparent;
+    position: relative;
+    z-index: 1;
 }
 
 .section-label {
     color: var(--accent);
-
     font-size: 12px;
     letter-spacing: 2px;
-
     margin-bottom: 15px;
 }
 
@@ -450,34 +427,26 @@ header {
 
 .section-content p {
     color: var(--muted);
-
     font-size: 14px;
     line-height: 2;
-
     margin-bottom: 20px;
 }
 
-
-/* ================================
+/* =========================================
    6. SKILLS
-================================ */
+========================================= */
 
 .skills-grid {
     display: grid;
-
     grid-template-columns: repeat(3, 1fr);
-
     gap: 20px;
 }
 
 .skill-card {
     background: var(--surface);
-
     border: 1px solid var(--border);
     border-radius: 8px;
-
     padding: 25px;
-
     transition: 0.25s;
 }
 
@@ -488,7 +457,6 @@ header {
 
 .skill-card h3 {
     color: var(--text);
-
     font-size: 15px;
     margin-bottom: 20px;
 }
@@ -501,41 +469,31 @@ header {
 
 .skill-list span {
     color: var(--accent);
-
     background: var(--bg);
-
     border: 1px solid var(--border);
     border-radius: 5px;
-
     padding: 7px 11px;
-
     font-size: 12px;
 }
 
-
-/* ================================
+/* =========================================
    7. PROJECTS
-================================ */
+========================================= */
 
 .projects-grid {
     display: grid;
-
     grid-template-columns: repeat(2, minmax(0, 1fr));
-
     gap: 22px;
 }
 
 .project-card {
     background: var(--surface);
-
     border: 1px solid var(--border);
     border-radius: 9px;
-
     padding: 27px;
 
     display: flex;
     flex-direction: column;
-
     transition: 0.25s;
 }
 
@@ -548,9 +506,7 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
     margin-bottom: 25px;
-
     color: var(--accent);
     font-size: 11px;
 }
@@ -566,42 +522,32 @@ header {
 
 .project-card p {
     color: var(--muted);
-
     font-size: 13px;
     line-height: 1.9;
-
     margin-bottom: 20px;
 }
 
 .project-tech {
     display: flex;
     flex-wrap: wrap;
-
     gap: 8px;
-
     margin-top: auto;
     padding-top: 15px;
 }
 
 .project-tech span {
     color: var(--accent);
-
     border: 1px solid var(--border);
     border-radius: 5px;
-
     padding: 6px 9px;
-
     font-size: 10px;
 }
 
 .project-link {
     display: inline-block;
-
     color: var(--text);
     text-decoration: none;
-
     font-size: 13px;
-
     margin-top: 25px;
 }
 
@@ -609,19 +555,15 @@ header {
     color: var(--accent);
 }
 
-
-/* ================================
+/* =========================================
    8. EXPERIENCE
-================================ */
+========================================= */
 
 .experience-card {
     background: var(--surface);
-
     border: 1px solid var(--border);
     border-radius: 9px;
-
     padding: 30px;
-
     max-width: 850px;
 }
 
@@ -639,7 +581,6 @@ header {
 .experience-card p,
 .experience-card li {
     color: var(--muted);
-
     font-size: 13px;
     line-height: 2;
 }
@@ -649,29 +590,28 @@ header {
     margin: 15px 0;
 }
 
-
-/* ================================
+/* =========================================
    9. FOOTER
-================================ */
+========================================= */
 
 .footer {
     border-top: 1px solid var(--border);
-
     max-width: 1100px;
     width: 100%;
-
     margin: auto;
     padding: 25px 30px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     flex-wrap: wrap;
     gap: 15px;
 
     color: var(--muted);
     font-size: 11px;
+
+    position: relative;
+    z-index: 1;
 }
 
 .footer a {
@@ -683,182 +623,9 @@ header {
     text-decoration: underline;
 }
 
-
-/* ================================
-   10. RESPONSIVE DESIGN
-================================ */
-
-@media (max-width: 850px) {
-
-    .navbar {
-        flex-wrap: wrap;
-    }
-
-    .nav-links {
-        order: 3;
-        width: 100%;
-
-        justify-content: center;
-        flex-wrap: wrap;
-
-        gap: 15px;
-    }
-
-    .hero-decoration {
-        display: none;
-    }
-
-    .skills-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 600px) {
-
-    .navbar {
-        padding: 15px 5%;
-        gap: 15px;
-    }
-
-    .logo {
-        font-size: 20px;
-    }
-
-    .nav-links {
-        justify-content: flex-start;
-        gap: 12px 18px;
-    }
-
-    .nav-links a {
-        font-size: 12px;
-    }
-
-    .theme-menu {
-        right: 5%;
-        top: 65px;
-    }
-
-    .hero {
-        min-height: auto;
-        padding: 90px 6%;
-    }
-
-    .hero h1 {
-        letter-spacing: -2px;
-    }
-
-    .hero h2 {
-        font-size: 17px;
-    }
-
-    .section {
-        padding: 65px 6%;
-    }
-
-    .section > h2 {
-        font-size: 29px;
-    }
-
-    .skills-grid,
-    .projects-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .project-card,
-    .experience-card {
-        padding: 22px;
-    }
-
-    .footer {
-        flex-direction: column;
-        text-align: center;
-    }
-}
-
-/* Accessibility */
-
-a:focus-visible,
-button:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 4px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-    }
-}
-/* =================================
-   REALISTIC WATER RIPPLE
-================================= */
-
-.ripple-container {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    pointer-events: none;
-    overflow: hidden;
-}
-
-.ripple-ring {
-    position: absolute;
-
-    width: 35px;
-    height: 35px;
-
-    border: 1.5px solid rgba(140, 220, 255, 0.7);
-    border-radius: 50%;
-
-    box-shadow:
-        0 0 5px rgba(100, 200, 255, 0.3),
-        inset 0 0 5px rgba(100, 200, 255, 0.2);
-
-    transform: translate(-50%, -50%) scale(0);
-
-    animation: ripple-expand 1.2s ease-out forwards;
-}
-
-.ripple-ring:nth-child(2) {
-    animation-delay: 0.15s;
-}
-
-.ripple-ring:nth-child(3) {
-    animation-delay: 0.3s;
-}
-
-@keyframes ripple-expand {
-    0% {
-        transform: translate(-50%, -50%) scale(0);
-        opacity: 0;
-    }
-
-    15% {
-        opacity: 0.8;
-    }
-
-    70% {
-        opacity: 0.35;
-    }
-
-    100% {
-        transform: translate(-50%, -50%) scale(35);
-        opacity: 0;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .ripple-ring {
-        animation: none;
-    }
-}
-
-/* =====================================
-   INTERACTIVE TERMINAL
-===================================== */
+/* =========================================
+   10. INTERACTIVE TERMINAL
+========================================= */
 
 .terminal-window {
     background: var(--surface);
@@ -879,7 +646,7 @@ button:focus-visible {
 }
 
 .terminal-header p {
-    color: var(--text-secondary);
+    color: var(--muted);
     font-size: 13px;
     margin: 0;
 }
@@ -899,7 +666,7 @@ button:focus-visible {
 .terminal-body {
     min-height: 180px;
     padding: 20px;
-    color: var(--text-secondary);
+    color: var(--muted);
     font-size: 14px;
     line-height: 1.8;
     overflow-wrap: anywhere;
@@ -939,27 +706,243 @@ button:focus-visible {
 }
 
 .terminal-input-line input::placeholder {
-    color: var(--text-secondary);
+    color: var(--muted);
     opacity: 0.6;
 }
 
-/* MOBILE NAVIGATION BUTTON */
+/* =========================================
+   11. RIPPLE TRANSITION
+========================================= */
 
-.menu-toggle {
-    display: none;
-    background: var(--surface);
-    color: var(--accent);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 7px 12px;
-    font-size: 20px;
-    cursor: pointer;
+.ripple-container {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.ripple-ring {
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    border: 1.5px solid rgba(140, 220, 255, 0.7);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 5px rgba(100, 200, 255, 0.3),
+        inset 0 0 5px rgba(100, 200, 255, 0.2);
+
+    transform: translate(-50%, -50%) scale(0);
+    animation: ripple-expand 1.2s ease-out forwards;
+}
+
+.ripple-ring:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.ripple-ring:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes ripple-expand {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    70% {
+        opacity: 0.35;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(35);
+        opacity: 0;
+    }
+}
+
+/* =========================================
+   12. UNDERWATER EFFECT
+========================================= */
+
+.water-scene {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.water-fill {
+    --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 30C150 0 450 0 600 30S1050 60 1200 30V60H0Z'/%3E%3C/svg%3E");
+
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 0%;
+    overflow: visible;
+
+    background: linear-gradient(
+    180deg,
+    var(--water-top) 0%,
+    var(--water-mid) 45%,
+    var(--water-bottom) 100%
+);
+
+    transition: height 0.15s linear;
+
+    -webkit-mask:
+        var(--wave) 0 0 / 1200px 60px repeat-x,
+        linear-gradient(#000, #000) 0 54px / 100% calc(100% - 54px) no-repeat;
+
+    mask:
+        var(--wave) 0 0 / 1200px 60px repeat-x,
+        linear-gradient(#000, #000) 0 54px / 100% calc(100% - 54px) no-repeat;
+
+    animation:
+        wave-move 9s linear infinite,
+        wave-bob 4s ease-in-out infinite alternate,
+        water-current 12s ease-in-out infinite alternate;
+}
+
+.water-light {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(110, 220, 255, 0.17),
+            transparent 70%
+        ),
+        linear-gradient(
+            115deg,
+            transparent 25%,
+            rgba(120, 220, 255, 0.05) 50%,
+            transparent 75%
+        );
+
+    background-size: 200% 200%;
+
+    animation:
+        underwater-glow 8s ease-in-out infinite alternate,
+        light-drift 16s linear infinite;
+}
+
+.water-surface {
+    display: none !important;
+}
+
+.bubble-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+@keyframes wave-move {
+    from {
+        -webkit-mask-position: 0 0, 0 54px;
+        mask-position: 0 0, 0 54px;
+    }
+
+    to {
+        -webkit-mask-position: -1200px 0, 0 54px;
+        mask-position: -1200px 0, 0 54px;
+    }
+}
+
+@keyframes wave-bob {
+    from {
+        -webkit-mask-size: 1200px 60px, 100% calc(100% - 54px);
+        mask-size: 1200px 60px, 100% calc(100% - 54px);
+    }
+
+    to {
+        -webkit-mask-size: 1200px 68px, 100% calc(100% - 54px);
+        mask-size: 1200px 68px, 100% calc(100% - 54px);
+    }
+}
+
+@keyframes water-current {
+    0% {
+        background-position: 0% 0%;
+        filter: hue-rotate(0deg);
+    }
+
+    50% {
+        background-position: 100% 50%;
+        filter: hue-rotate(8deg);
+    }
+
+    100% {
+        background-position: 0% 100%;
+        filter: hue-rotate(-5deg);
+    }
+}
+
+@keyframes underwater-glow {
+    from {
+        opacity: 0.45;
+        transform: translateX(-2%);
+    }
+
+    to {
+        opacity: 0.85;
+        transform: translateX(2%);
+    }
+}
+
+@keyframes light-drift {
+    from {
+        background-position: 0% 0%;
+    }
+
+    to {
+        background-position: 100% 100%;
+    }
+}
+
+/* =========================================
+   13. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 850px) {
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .hero-decoration {
+        display: none;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 @media (max-width: 700px) {
-
     .navbar {
-        flex-wrap: wrap;
+        padding: 15px 5%;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 20px;
     }
 
     .menu-toggle {
@@ -984,5 +967,117 @@ button:focus-visible {
     .nav-links a {
         width: 100%;
         padding: 10px 5px;
+        font-size: 12px;
+    }
+
+    .theme-menu {
+        right: 5%;
+        top: calc(100% + 8px);
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 90px 6%;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .hero h2 {
+        font-size: 17px;
+    }
+
+    .section {
+        padding: 65px 6%;
+    }
+
+    .section > h2 {
+        font-size: 29px;
+    }
+
+    .skills-grid,
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card,
+    .experience-card {
+        padding: 22px;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* =========================================
+   14. ACCESSIBILITY
+========================================= */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+.bubble-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.bubble {
+    position: absolute;
+    bottom: -15px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 6px var(--accent);
+    animation: bubble-rise var(--duration) linear forwards;
+}
+
+.bubble {
+    position: absolute;
+    bottom: -15px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 6px var(--accent);
+    animation: bubble-rise var(--duration) linear forwards;
+}
+
+@keyframes bubble-rise {
+    0% {
+        bottom: -15px;
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.8;
+    }
+
+    90% {
+        opacity: 0.8;
+    }
+
+    100% {
+        bottom: 100%;
+        transform: scale(1.5);
+        opacity: 0;
     }
 }
