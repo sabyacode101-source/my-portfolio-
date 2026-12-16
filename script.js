@@ -405,6 +405,12 @@ window.addEventListener("scroll", updateWaterLevel, {
 window.addEventListener("resize", updateWaterLevel);
 
 updateWaterLevel();
+
+
+/* =================================
+   BUBBLE GENERATOR
+================================= */
+
 const bubbleLayer = document.getElementById("bubble-layer");
 
 function createBubble() {
@@ -414,7 +420,7 @@ function createBubble() {
     bubble.className = "bubble";
 
     const size = Math.random() * 12 + 5;
-    const duration = Math.random() * 5 + 5;
+    const duration = Math.random() * 2 + 2;
 
     bubble.style.width = `${size}px`;
     bubble.style.height = `${size}px`;
@@ -423,7 +429,44 @@ function createBubble() {
 
     bubbleLayer.appendChild(bubble);
 
-    bubble.addEventListener("animationend", () => bubble.remove());
+    bubble.addEventListener("animationend", () => {
+
+        // Get bubble's actual screen position
+        const rect = bubble.getBoundingClientRect();
+
+        const x = rect.left + rect.width / 2;
+        const y = rect.top + rect.height / 2;
+
+        bubble.remove();
+
+        // Create burst particles
+        for (let i = 0; i < 8; i++) {
+            const particle = document.createElement("span");
+            particle.className = "bubble-pop";
+
+            const angle = (Math.PI * 2 * i) / 8;
+            const distance = 16;
+
+            particle.style.left = `${x}px`;
+            particle.style.top = `${y}px`;
+
+            particle.style.setProperty(
+                "--x",
+                `${Math.cos(angle) * distance}px`
+            );
+
+            particle.style.setProperty(
+                "--y",
+                `${Math.sin(angle) * distance}px`
+            );
+
+            document.body.appendChild(particle);
+
+            particle.addEventListener("animationend", () => {
+                particle.remove();
+            });
+        }
+    });
 }
 
 setInterval(createBubble, 450);

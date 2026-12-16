@@ -765,6 +765,7 @@ header {
     }
 }
 
+
 /* =========================================
    12. UNDERWATER EFFECT
 ========================================= */
@@ -788,11 +789,11 @@ header {
     overflow: visible;
 
     background: linear-gradient(
-    180deg,
-    var(--water-top) 0%,
-    var(--water-mid) 45%,
-    var(--water-bottom) 100%
-);
+        180deg,
+        var(--water-top) 0%,
+        var(--water-mid) 45%,
+        var(--water-bottom) 100%
+    );
 
     transition: height 0.15s linear;
 
@@ -839,12 +840,81 @@ header {
     display: none !important;
 }
 
+/* =========================================
+   BUBBLE LAYER
+========================================= */
+
 .bubble-layer {
     position: absolute;
     inset: 0;
-    overflow: hidden;
+    overflow: visible;
     pointer-events: none;
+    z-index: 2;
 }
+
+.bubble {
+    position: absolute;
+    bottom: -15px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 6px var(--accent);
+
+    animation: bubble-rise var(--duration) linear forwards;
+}
+
+/* Bubble rises to the waterline */
+
+@keyframes bubble-rise {
+    0% {
+        bottom: -15px;
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.8;
+    }
+
+    100% {
+        bottom: calc(100% - 54px);
+        transform: translateY(0) scale(1.2);
+        opacity: 1;
+    }
+}
+
+/* =========================================
+   BUBBLE POP PARTICLES
+========================================= */
+
+.bubble-pop {
+    position: fixed;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 8px var(--accent);
+    pointer-events: none;
+    z-index: 9999;
+
+    animation: pop-particle 0.4s ease-out forwards;
+}
+
+@keyframes pop-particle {
+    from {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+
+    to {
+        transform: translate(var(--x), var(--y)) scale(0);
+        opacity: 0;
+    }
+}
+
+/* =========================================
+   WAVE ANIMATIONS
+========================================= */
 
 @keyframes wave-move {
     from {
@@ -1030,54 +1100,5 @@ button:focus-visible {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
-    }
-}
-.bubble-layer {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 2;
-}
-
-.bubble {
-    position: absolute;
-    bottom: -15px;
-    border: 1px solid rgba(255, 255, 255, 0.65);
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.08);
-    box-shadow: 0 0 6px var(--accent);
-    animation: bubble-rise var(--duration) linear forwards;
-}
-
-.bubble {
-    position: absolute;
-    bottom: -15px;
-    border: 1px solid rgba(255, 255, 255, 0.65);
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.08);
-    box-shadow: 0 0 6px var(--accent);
-    animation: bubble-rise var(--duration) linear forwards;
-}
-
-@keyframes bubble-rise {
-    0% {
-        bottom: -15px;
-        transform: scale(0.8);
-        opacity: 0;
-    }
-
-    10% {
-        opacity: 0.8;
-    }
-
-    90% {
-        opacity: 0.8;
-    }
-
-    100% {
-        bottom: 100%;
-        transform: scale(1.5);
-        opacity: 0;
     }
 }
