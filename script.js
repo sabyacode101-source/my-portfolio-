@@ -194,6 +194,10 @@ const commands = {
         <p><span class="terminal-highlight">projects</span> - View my projects</p>
         <p><span class="terminal-highlight">experience</span> - My experience</p>
         <p><span class="terminal-highlight">clear</span> - Clear terminal</p>
+        <p><span class="terminal-highlight">github</span> - Visit my GitHub profile</p>
+        <p><span class="terminal-highlight">contact</span> - Get my contact information</p>
+        <p><span class="terminal-highlight">open [section]</span> - Navigate to a portfolio section</p>
+        <p><span class="terminal-highlight">sudo</span> - Try your luck 😉</p>
     `,
 
     about: `
@@ -216,7 +220,21 @@ const commands = {
     experience: `
         <p>Event Management & Volunteers Lead</p>
         <p>KIZUNA - KIIT University</p>
-    `
+    `,
+
+    github: `
+        <p>GitHub: <a href="https://github.com/sabyacode101-source" target="_blank" rel="noopener noreferrer" class="terminal-highlight">github.com/sabyacode101-source ↗</a></p>
+    `,
+
+    contact: `
+        <p>Email: <a href="mailto:mahapatrasabyasachi4@gmail.com" class="terminal-highlight">mahapatrasabyasachi4@gmail.com</a></p>
+        <p>Feel free to reach out!</p>
+    `,
+    sudo: `
+    <p class="terminal-highlight">Accessing administrator privileges...</p>
+    <p>Permission denied. Nice try! 😎</p>
+    <p>You're already the administrator of this portfolio.</p>
+`,
 
 };
 
@@ -236,15 +254,47 @@ terminalForm.addEventListener("submit", (event) => {
 
     terminalOutput.appendChild(commandLine);
 
-    if (input === "clear") {
+    
+if (input === "clear") {
 
-        terminalOutput.innerHTML = "";
+    terminalOutput.innerHTML = "";
 
-    } else if (commands[input]) {
+} else if (input.startsWith("open ")) {
 
-        terminalOutput.insertAdjacentHTML("beforeend", commands[input]);
+    const section = input.substring(5).trim();
+
+    const sectionIds = {
+        home: "home",
+        about: "about",
+        skills: "skills",
+        projects: "projects",
+        experience: "experience",
+        terminal: "terminal"
+    };
+
+    if (sectionIds[section]) {
+
+        document.getElementById(sectionIds[section])
+            .scrollIntoView({ behavior: "smooth" });
+
+        const message = document.createElement("p");
+        message.textContent = `Opening ${section}...`;
+        terminalOutput.appendChild(message);
 
     } else {
+
+        const error = document.createElement("p");
+        error.textContent = `Section not found: ${section}`;
+        terminalOutput.appendChild(error);
+
+    }
+
+} else if (commands[input]) {
+
+    terminalOutput.insertAdjacentHTML("beforeend", commands[input]);
+
+} else {
+
 
         const error = document.createElement("p");
         error.textContent = `Command not found: ${input}. Type 'help' for available commands.`;
