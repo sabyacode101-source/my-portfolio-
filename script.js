@@ -219,7 +219,9 @@ const commands = {
     projects: `
         <p>01. Automated Ticket Generation System</p>
         <p>02. Pokémon Hunt Platform</p>
+        <p>03. sabya.qrify</p>
         <p>Explore the Projects section for more details.</p>
+        
     `,
 
     experience: `
