@@ -208,6 +208,7 @@ const commands = {
     about: `
         <p>I'm a CSE student at KIIT University.</p>
         <p>I'm interested in full-stack development and software engineering.</p>
+        <P>I'm passionate about learning new technologies and building innovative</p>
     `,
 
     skills: `
