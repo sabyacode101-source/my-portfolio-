@@ -236,7 +236,8 @@ const commands = {
 
     contact: `
         <p>Email: <a href="mailto:mahapatrasabyasachi4@gmail.com" class="terminal-highlight">mahapatrasabyasachi4@gmail.com</a></p>
-        <p>Feel free to reach out!</p>
+        <p>GitHub: <a href="https://github.com/sabyacode101-source" target="_blank" rel="noopener noreferrer" class="terminal-highlight">github.com/sabyacode101-source ↗</a></p> 
+        <p>Feel free to reach out!</p>]]]-+
     `,
     sudo: `
     <p class="terminal-highlight">Accessing administrator privileges...</p>
